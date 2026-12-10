@@ -19,3 +19,26 @@ export interface RunResult {
   settings: GameSettings
   score: number
 }
+
+/** public.scores row (see advisor/sql-01-scores-profiles.sql). */
+export interface ScoreRow {
+  id: number
+  user_id: string
+  nickname: string
+  avatar: Skin
+  topic: Topic
+  times_table: number
+  score: number
+  created_at: string
+}
+
+/** Insert payload for public.scores; id, user_id and created_at come from DB defaults. */
+export type ScoreInsert = Pick<ScoreRow, 'nickname' | 'avatar' | 'topic' | 'times_table' | 'score'>
+
+/** public.profiles row. Only the server (service role) writes it. */
+export interface ProfileRow {
+  user_id: string
+  extra_skins_unlocked: boolean
+  stripe_session_id: string | null
+  updated_at: string
+}

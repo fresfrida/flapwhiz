@@ -33,3 +33,7 @@ export const SKY_INSET_PERCENT = 4
 export const ROAD_TILE_PX = 240
 /** Road scroll speed, px per ms. */
 export const ROAD_SPEED = 0.18
+
+export const LEADERBOARD_SIZE = 10
+export const LEADERBOARD_REFRESH_MS = 3000
+export const NICKNAME_MAX = 20
