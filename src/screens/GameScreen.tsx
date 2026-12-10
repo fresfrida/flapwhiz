@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { GameSettings, RunResult } from '../../shared/types.ts'
 import { ROAD_VERGE_PERCENT, SKY_INSET_PERCENT } from '../config/game.ts'
 import { useGameLoop } from '../game/useGameLoop.ts'
@@ -8,7 +8,10 @@ import { SkyBackground } from '../components/art/SkyBackground'
 import { Avatar } from '../components/Avatar'
 import { Hearts } from '../components/Hearts'
 import { MusicToggle } from '../components/MusicToggle'
-import { playUhOh } from '../audio/sfx.ts'
+import { playLevelUp, playUhOh } from '../audio/sfx.ts'
+import { LevelUpBanner } from '../components/LevelUpBanner'
+import { LEVEL_BANNER_MS, POINTS_PER_CORRECT } from '../config/game.ts'
+import { levelFor } from '../game/levels.ts'
 import './game.css'
 
 interface Props {
@@ -27,6 +30,19 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
     if (g.phase === 'wrong') playUhOh()
   }, [g.phase])
 
+  // Level is derived from the score (changes once per question, never per frame).
+  const level = levelFor(g.score / POINTS_PER_CORRECT)
+  const shownLevel = useRef(level)
+  const [bannerLevel, setBannerLevel] = useState<number | null>(null)
+  useEffect(() => {
+    if (level <= shownLevel.current) return
+    shownLevel.current = level
+    playLevelUp()
+    const show = window.setTimeout(() => setBannerLevel(level), 0)
+    const hide = window.setTimeout(() => setBannerLevel(null), LEVEL_BANNER_MS)
+    return () => { window.clearTimeout(show); window.clearTimeout(hide) }
+  }, [level])
+
   return (
     <div className={`game game--${settings.avatar}`} style={style}>
       <header className="game__bar">
@@ -35,7 +51,10 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
           <MusicToggle />
         </div>
         <Hearts lives={g.lives} />
-        <div className="game__score" aria-label={`Score ${g.score}`}>★ {g.score}</div>
+        <div className="game__bar-right">
+          <div className="game__level" aria-label={`Level ${level}`}>Lv {level}</div>
+          <div className="game__score" aria-label={`Score ${g.score}`}>★ {g.score}</div>
+        </div>
       </header>
 
       <div className="game__question" aria-live="polite">{g.question.text}</div>
@@ -51,6 +70,7 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
             revealLane={g.phase === 'wrong' ? g.correctLane : null}
           />
         </div>
+        {bannerLevel !== null && <LevelUpBanner level={bannerLevel} />}
         <Avatar ref={g.avatarRef} skin={settings.skin} phase={g.phase} />
       </div>
 

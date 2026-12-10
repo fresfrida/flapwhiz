@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameSettings, Question, RunResult } from '../../shared/types.ts'
 import {
-  LIVES, POINTS_PER_CORRECT, RESULT_PAUSE_MS, ROAD_SPEED, ROAD_TILE_PX, TAP_RESOLVE_MS, wallFallMs,
+  LIVES, POINTS_PER_CORRECT, RESULT_PAUSE_MS, ROAD_SPEED, ROAD_TILE_PX, TAP_RESOLVE_MS,
 } from '../config/game.ts'
 import { makeQuestion } from './questions.ts'
 import { clampLane } from './lanes.ts'
+import { wallFallMs } from './levels.ts'
 
 export type Phase = 'falling' | 'right' | 'wrong' | 'over'
 

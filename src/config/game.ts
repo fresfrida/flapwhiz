@@ -10,8 +10,12 @@ export const LANES = CHOICES
 
 /** Time for the wall to fall from the top of the field to the avatar. */
 export const WALL_FALL_MS = 4500
-export const WALL_FALL_MIN_MS = 2500
-export const WALL_FALL_STEP_MS = 150
+export const WALL_FALL_MIN_MS = 2200
+/** Levels: one level per this many right answers; each level multiplies the fall time by this. */
+export const LEVEL_UP_EVERY = 5
+export const LEVEL_SPEED_FACTOR = 0.88
+/** How long the level-up banner stays up. */
+export const LEVEL_BANNER_MS = 1000
 /** After a hole is tapped, the answer resolves within this time. */
 export const TAP_RESOLVE_MS = 400
 /** Pause after a right or wrong answer before the next wall appears. */
@@ -21,9 +25,6 @@ export const POINTS_PER_CORRECT = 1
 export const FREE_SKINS: Record<Avatar, Skin> = { bird: 'bird-pink', car: 'car-pink' }
 export const PAID_SKINS: Record<Avatar, Skin> = { bird: 'bird-blue', car: 'car-blue' }
 
-export function wallFallMs(correctSoFar: number): number {
-  return Math.max(WALL_FALL_MIN_MS, WALL_FALL_MS - WALL_FALL_STEP_MS * correctSoFar)
-}
 
 /** Width of each grass verge beside the road, as a percent of the play field (car mode). */
 export const ROAD_VERGE_PERCENT = 12

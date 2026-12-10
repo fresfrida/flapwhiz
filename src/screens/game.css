@@ -167,3 +167,36 @@
 @media (prefers-reduced-motion: reduce) {
   .uhoh { animation: none; }
 }
+
+/* Level chip next to the score, and the level-up banner */
+.game__bar-right { display: flex; align-items: center; gap: var(--space-8); }
+.game__level {
+  padding: var(--space-4) var(--space-8);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: var(--font-16);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.levelup {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: var(--space-8) var(--space-16);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-board-gold);
+  color: var(--color-text);
+  font-size: var(--font-32);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: uhoh-pop 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .levelup { animation: none; }
+}
