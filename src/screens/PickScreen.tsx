@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react'
 import type { Avatar, GameSettings, Topic } from '../../shared/types.ts'
 import { FREE_SKINS, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../config/game.ts'
-import { SKINS } from '../config/skins.ts'
+import { LOGO, SKINS } from '../config/skins.ts'
 import { Lock } from '../components/art/Lock'
 import './pick.css'
 
@@ -25,8 +25,9 @@ export function PickScreen({ settings, onChange, onPlay }: Props) {
   return (
     <main className="pick">
       <header className="pick__header">
-        <img className="pick__logo pixel" src="/icons/bird-pink-fly.png" alt="" />
-        <h1 className="pick__title">PlayWhiz</h1>
+        <h1 className="pick__title">
+          <img className="pick__logo pixel" src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="PlayWhiz" />
+        </h1>
       </header>
 
       <section className="pick__step" aria-labelledby="step-player">

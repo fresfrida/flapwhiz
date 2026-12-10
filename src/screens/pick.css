@@ -9,8 +9,8 @@
   gap: var(--space-16);
 }
 .pick__header { display: flex; align-items: center; justify-content: center; gap: var(--space-12); }
-.pick__logo { width: 56px; }
-.pick__title { margin: 0; font-size: var(--font-48); font-weight: 600; color: var(--color-primary); -webkit-text-stroke: 2px var(--art-outline); paint-order: stroke fill; }
+.pick__title { margin: 0; width: 70%; line-height: 0; }
+.pick__logo { display: block; width: 100%; height: auto; }
 .pick__step { display: flex; flex-direction: column; gap: var(--space-8); }
 .pick__label { margin: 0; font-size: var(--font-20); font-weight: 600; }
 .pick__avatars { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }

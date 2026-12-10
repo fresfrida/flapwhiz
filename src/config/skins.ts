@@ -23,3 +23,7 @@ export const SCENERY = {
   treePine: '/icons/tree-pine.png',
   trafficLight: '/icons/traffic-light.png',
 } as const
+
+/** PlayWhiz wordmark (trimmed from assets/PlayWhiz.png); width/height avoid layout shift. */
+export const LOGO = { src: '/icons/logo-playwhiz.png', width: 900, height: 238 } as const
+export const LEADERBOARD_BADGE = { src: '/icons/leaderboard-badge.png', width: 316, height: 512 } as const
