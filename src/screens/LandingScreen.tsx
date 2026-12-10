@@ -3,6 +3,7 @@ import { FeatureCard } from '../components/landing/FeatureCard'
 import { PhoneMockup } from '../components/landing/PhoneMockup'
 import { SiteFooter } from '../components/landing/SiteFooter'
 import { TopBar } from '../components/landing/TopBar'
+import { SkyBackground } from '../components/art/SkyBackground'
 import './landing.css'
 
 interface Props { onPlay: () => void }
@@ -13,6 +14,8 @@ export function LandingScreen({ onPlay }: Props) {
     <div className="landing">
       <TopBar onPlay={onPlay} />
       <main>
+        <div className="band band--hero">
+        <SkyBackground />
         <section className="hero">
           <div className="hero__text">
             <h1 className="hero__title">
@@ -28,7 +31,9 @@ export function LandingScreen({ onPlay }: Props) {
             <figcaption className="hero__caption">Bird or car. Times or divide. Three lives.</figcaption>
           </figure>
         </section>
+        </div>
 
+        <div className="band band--cards">
         <ul className="features">
           <FeatureCard
             icon={<>
@@ -49,6 +54,7 @@ export function LandingScreen({ onPlay }: Props) {
             text="Scores go up on the big-screen leaderboard."
           />
         </ul>
+        </div>
       </main>
       <SiteFooter />
     </div>
