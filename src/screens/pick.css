@@ -8,7 +8,7 @@
   flex-direction: column;
   gap: var(--space-12);
 }
-.pick__header { display: flex; align-items: center; justify-content: center; gap: var(--space-12); }
+.pick__header { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-12); }
 .pick__title { margin: 0; width: 70%; line-height: 0; }
 .pick__logo { display: block; width: 100%; height: auto; }
 .pick__step { display: flex; flex-direction: column; gap: var(--space-8); }
@@ -129,3 +129,6 @@
   font-weight: 600;
   cursor: pointer;
 }
+.pick__lb-link { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); }
+.pick__lb-link img { height: 44px; width: auto; }
+.btn-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }

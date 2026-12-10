@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react'
 import type { Avatar, GameSettings, Topic } from '../../shared/types.ts'
 import { FREE_SKINS, NICKNAME_MAX, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../config/game.ts'
 import { cleanNickname } from '../data/nickname.ts'
-import { LOGO, SKINS } from '../config/skins.ts'
+import { LEADERBOARD_BADGE, LOGO, SKINS } from '../config/skins.ts'
 import { Lock } from '../components/art/Lock'
 import { UnlockPanel } from '../components/UnlockPanel'
 import { useUnlock } from '../data/useUnlock.ts'
@@ -35,6 +35,9 @@ export function PickScreen({ settings, onChange, nickname, onNicknameChange, onP
         <h1 className="pick__title">
           <img className="pick__logo pixel" src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="PlayWhiz" />
         </h1>
+        <a className="pick__lb-link" href="/leaderboard" aria-label="Leaderboard">
+          <img className="pixel" src={LEADERBOARD_BADGE.src} width={LEADERBOARD_BADGE.width} height={LEADERBOARD_BADGE.height} alt="" />
+        </a>
       </header>
 
       <section className="pick__step" aria-labelledby="step-player">

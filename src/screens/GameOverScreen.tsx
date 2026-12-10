@@ -27,6 +27,7 @@ export function GameOverScreen({ result, nickname, onPlayAgain, onChangeGame }: 
       <div className="over__actions">
         <button type="button" className="btn-primary" onClick={onPlayAgain}>Play again</button>
         <button type="button" className="btn-secondary" onClick={onChangeGame}>Change game</button>
+        <a className="btn-secondary btn-link" href="/leaderboard">Leaderboard</a>
       </div>
     </main>
   )
