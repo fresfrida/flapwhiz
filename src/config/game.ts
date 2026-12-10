@@ -26,6 +26,8 @@ export const POINTS_PER_CORRECT = 1
 /** A missed fact is asked again this many questions later (at most RETRY_MAX times per fact per run). */
 export const RETRY_AFTER_QUESTIONS = 3
 export const RETRY_MAX = 2
+/** Most missed facts shown as "Practise next" chips on the report. */
+export const PRACTISE_NEXT_MAX = 6
 
 export const FREE_SKINS: Record<Avatar, Skin> = { bird: 'bird-pink', car: 'car-pink' }
 export const PAID_SKINS: Record<Avatar, Skin> = { bird: 'bird-blue', car: 'car-blue' }

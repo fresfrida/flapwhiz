@@ -17,9 +17,20 @@ export interface GameSettings {
   table: number
 }
 
+/** What happened in one run, for the practice report (kept on the device, never sent to the DB). */
+export interface RunStats {
+  /** Questions answered (right or wrong). */
+  asked: number
+  /** Right answers. */
+  right: number
+  /** Full facts the child missed, in order, e.g. "7 × 8 = 56" (may repeat). */
+  missed: string[]
+}
+
 export interface RunResult {
   settings: GameSettings
   score: number
+  stats: RunStats
 }
 
 /** public.scores row (see advisor/sql-01-scores-profiles.sql). */

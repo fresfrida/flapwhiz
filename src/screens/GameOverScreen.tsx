@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { RunResult } from '../../shared/types.ts'
 import { SKINS } from '../config/skins.ts'
 import { useSaveScore } from '../data/useSaveScore.ts'
 import { SaveStatusLine } from '../components/SaveStatusLine'
 import { Burst } from '../components/art/Burst'
+import { PracticeReport } from '../components/PracticeReport'
+import { recordBest } from '../data/progress.ts'
 import './gameover.css'
 
 interface Props {
@@ -36,6 +38,7 @@ function useCountUp(ref: React.RefObject<HTMLElement | null>, to: number) {
 export function GameOverScreen({ result, nickname, onPlayAgain, onChangeGame }: Props) {
   const { status, retry } = useSaveScore(result, nickname)
   const { settings, score } = result
+  const [best] = useState(() => recordBest(settings.topic, settings.table, score))
   const scoreRef = useRef<HTMLSpanElement | null>(null)
   useCountUp(scoreRef, score)
   const cheer = score > 0
@@ -53,6 +56,7 @@ export function GameOverScreen({ result, nickname, onPlayAgain, onChangeGame }: 
           <p className="over__score" aria-label={`Score ${score}`}><span ref={scoreRef}>{score}</span></p>
         </div>
         <p className="over__text">{score === 1 ? 'right answer' : 'right answers'} {what}</p>
+        <PracticeReport stats={result.stats} topic={settings.topic} table={settings.table} best={best} />
         <SaveStatusLine status={status} onRetry={() => void retry()} />
       </div>
       <div className="over__actions">

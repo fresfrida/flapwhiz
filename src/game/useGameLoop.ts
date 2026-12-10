@@ -5,6 +5,7 @@ import {
 } from '../config/game.ts'
 import { makeQuestion, questionFor } from './questions.ts'
 import { newRetryQueue, recordMiss, takeDue } from './retry.ts'
+import { newRunStats, recordAnswer } from './runStats.ts'
 import { clampLane } from './lanes.ts'
 import { wallFallMs } from './levels.ts'
 
@@ -78,6 +79,7 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
     scroll: 0, fieldH: 0, wallH: 0, avatarCenter: 0, qIndex: 0,
   })
   const retry = useRef(newRetryQueue())
+  const stats = useRef(newRunStats())
 
   const steer = useCallback((delta: number) => {
     const r = run.current
@@ -147,6 +149,7 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
     const resolve = (t: number) => {
       const r = run.current
       const correctLane = r.question.choices.indexOf(r.question.answer)
+      recordAnswer(stats.current, r.question, r.lane === correctLane)
       if (r.lane === correctLane) {
         r.score += POINTS_PER_CORRECT
         r.phase = 'right'
@@ -181,7 +184,7 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
         if (r.lives <= 0) {
           r.phase = 'over'
           setPhase('over')
-          onGameOverRef.current({ settings, score: r.score })
+          onGameOverRef.current({ settings, score: r.score, stats: { ...stats.current, missed: [...stats.current.missed] } })
           return
         }
         nextQuestion(t)

@@ -55,3 +55,25 @@
 @media (prefers-reduced-motion: reduce) {
   .over__burst .burst { animation: none; }
 }
+
+/* Practice report for parents and tutors */
+.report {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  background: color-mix(in srgb, var(--color-bg-sky) 50%, var(--color-surface));
+  text-align: left;
+}
+.report__line, .report__label { margin: 0; font-size: var(--font-18); font-weight: 600; }
+.report__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.report__chip {
+  padding: var(--space-4) var(--space-12);
+  border: 2px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-18);
+  font-weight: 600;
+}
