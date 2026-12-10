@@ -69,6 +69,9 @@ function stopScheduler() {
 function play() {
   window.clearTimeout(suspendTimer)
   try {
+    // iPhone: 'playback' lets music play even with the silent switch on (Safari 16.4+; feature-detected).
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+    if (session && session.type !== 'playback') session.type = 'playback'
     if (!ctx) {
       ctx = new AudioContext()
       master = ctx.createGain()
