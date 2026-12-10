@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/poster.png" alt="PlayWhiz poster: Times tables, flying high. Scan to play." width="420"></p>
+<p align="center"><img src="docs/poster.png" alt="PlayWhiz poster: Learning, flying high. Scan to play." width="420"></p>
 
 # PlayWhiz
 
