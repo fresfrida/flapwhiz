@@ -7,7 +7,7 @@ import './leaderboard.css'
 const SKELETON = Array.from({ length: LEADERBOARD_SIZE }, (_, i) => i)
 
 export function LeaderboardScreen() {
-  const { rows, error } = useLeaderboard()
+  const { rows, classTotal, error } = useLeaderboard()
 
   let body
   if (error?.kind === 'not-configured') {
@@ -42,6 +42,9 @@ export function LeaderboardScreen() {
           <span className="lb__reconnecting" role="status">Reconnecting…</span>
         )}
       </header>
+      {classTotal !== null && rows !== null && rows.length > 0 && (
+        <p className="lb__goal" aria-live="polite">Today our class got {classTotal} answers right!</p>
+      )}
       {body}
     </main>
   )

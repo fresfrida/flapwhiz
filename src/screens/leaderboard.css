@@ -103,3 +103,16 @@
 @media (prefers-reduced-motion: reduce) {
   .lb-row--skeleton { animation: none; }
 }
+
+/* Class goal: everyone's right answers today */
+.lb__goal {
+  margin: 0 auto var(--space-16);
+  max-width: 1120px;
+  color: var(--color-board-gold);
+  font-size: var(--font-32);
+  font-weight: 600;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .lb__goal { font-size: var(--font-40); }
+}
