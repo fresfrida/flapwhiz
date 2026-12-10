@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'PlayWhiz',
         short_name: 'PlayWhiz',
-        description: 'Times tables game: fly the bird or drive the car through the right answer.',
+        description: 'A learning game for primary school kids.',
         theme_color: THEME_COLOR,
         background_color: BACKGROUND_COLOR,
         display: 'standalone',
