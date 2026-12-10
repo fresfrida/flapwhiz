@@ -130,8 +130,9 @@ export function PickScreen({ settings, onChange, nickname, onNicknameChange, onP
           enterKeyHint="go"
           onChange={(e) => onNicknameChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && nameOk) onPlay() }}
-          aria-describedby={nameOk ? undefined : 'nickname-hint'}
+          aria-describedby={nameOk ? 'nickname-privacy' : 'nickname-privacy nickname-hint'}
         />
+        <p id="nickname-privacy" className="pick__privacy">Use your first name or a nickname</p>
       </section>
 
       <div className="pick__play-bar">

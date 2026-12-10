@@ -137,3 +137,5 @@
 @media (min-width: 768px) {
   .pick__play-bar { position: static; margin-top: 0; padding: var(--space-8) 0 var(--space-24); background: none; }
 }
+
+.pick__privacy { margin: var(--space-4) 0 0; color: var(--color-muted); font-size: var(--font-16); }
