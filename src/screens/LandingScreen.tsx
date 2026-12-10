@@ -19,12 +19,12 @@ export function LandingScreen({ onPlay }: Props) {
         <section className="hero">
           <div className="hero__text">
             <h1 className="hero__title">
-              <span>Times tables,</span>
+              <span>Learning,</span>
               <span className="hero__title-accent">flying high.</span>
             </h1>
-            <p className="hero__sub">Kids fly a bird or drive a car through the hole with the right answer. Multiplication and division, tables 2 to 12.</p>
+            <p className="hero__sub">Fly a bird or drive a car to the right answer. Primary school maths, starting with multiplication and division, tables 2 to 12.</p>
             <button type="button" className="btn-primary hero__cta" onClick={onPlay}>Let's play!</button>
-            <p className="hero__reassure">Free to play. No sign-up needed.</p>
+            <p className="hero__reassure">No sign-up needed.</p>
           </div>
           <figure className="hero__phone">
             <PhoneMockup />
