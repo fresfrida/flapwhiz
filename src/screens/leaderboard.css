@@ -104,7 +104,7 @@
   .lb-row--skeleton { animation: none; }
 }
 
-/* Class goal: everyone's right answers today */
+/* Today counter: everyone's right answers today */
 .lb__goal {
   margin: 0 auto var(--space-16);
   max-width: 1120px;
