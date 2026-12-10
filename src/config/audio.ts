@@ -1,6 +1,6 @@
 /**
  * PlayWhiz theme (original): 132 bpm, 4/4, C major, 16 bars (A = 1-8, B = 9-16), loops.
- * Arrangement from the Advisor's brief 09. Grid: one value per eighth note.
+ * Grid: one value per eighth note.
  * MIDI number = play, 0 = rest, -1 = hold the previous note (tie).
  */
 export const MUSIC_TEMPO_BPM = 132
