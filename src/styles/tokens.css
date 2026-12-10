@@ -1,0 +1,53 @@
+:root {
+  /* Colour */
+  --color-bg-sky: #BDE7FF;
+  --color-surface: #FFFFFF;
+  --color-text: #1B2A4A;
+  --color-muted: #5B6B8C;
+  --color-primary: #FF6FA8;
+  --color-accent: #3FA9F5;
+  --color-success: #2BB673;
+  --color-warning: #FFB020;
+  --color-danger: #E5484D;
+  --color-board-bg: #0E1A3A;
+  --color-board-text: #FFFFFF;
+  --color-board-gold: #FFD23F;
+
+  /* Font */
+  --font-family: 'Fredoka', system-ui, sans-serif;
+  --font-14: 14px;
+  --font-16: 16px;
+  --font-20: 20px;
+  --font-24: 24px;
+  --font-32: 32px;
+  --font-48: 48px;
+  --font-72: 72px;
+
+  /* Space */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Radius */
+  --radius-12: 12px;
+  --radius-20: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+
+  /* Layout */
+  --play-max-width: 480px;
+  --tap-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-slow: 0ms;
+  }
+}
