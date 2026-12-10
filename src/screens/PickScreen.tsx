@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react'
 import type { Avatar, GameSettings, Topic } from '../../shared/types.ts'
-import { FREE_SKINS, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../config/game.ts'
+import { FREE_SKINS, NICKNAME_MAX, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../config/game.ts'
+import { cleanNickname } from '../data/nickname.ts'
 import { LOGO, SKINS } from '../config/skins.ts'
 import { Lock } from '../components/art/Lock'
 import './pick.css'
@@ -8,6 +9,8 @@ import './pick.css'
 interface Props {
   settings: GameSettings
   onChange: Dispatch<SetStateAction<GameSettings>>
+  nickname: string
+  onNicknameChange: (name: string) => void
   onPlay: () => void
 }
 
@@ -19,7 +22,8 @@ const TOPICS: { topic: Topic; label: string }[] = [
 ]
 const TABLES = Array.from({ length: TABLE_MAX - TABLE_MIN + 1 }, (_, i) => TABLE_MIN + i)
 
-export function PickScreen({ settings, onChange, onPlay }: Props) {
+export function PickScreen({ settings, onChange, nickname, onNicknameChange, onPlay }: Props) {
+  const nameOk = cleanNickname(nickname).length > 0
   const pickAvatar = (avatar: Avatar) => onChange((s) => ({ ...s, avatar, skin: FREE_SKINS[avatar] }))
 
   return (
@@ -92,8 +96,25 @@ export function PickScreen({ settings, onChange, onPlay }: Props) {
         </div>
       </section>
 
+      <section className="pick__step">
+        <label htmlFor="nickname" className="pick__label">Your name</label>
+        <input
+          id="nickname"
+          className="pick__name"
+          type="text"
+          value={nickname}
+          maxLength={NICKNAME_MAX}
+          autoComplete="nickname"
+          enterKeyHint="go"
+          onChange={(e) => onNicknameChange(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && nameOk) onPlay() }}
+          aria-describedby={nameOk ? undefined : 'nickname-hint'}
+        />
+      </section>
+
       <div className="pick__play-bar">
-        <button type="button" className="btn-primary" onClick={onPlay}>Play</button>
+        {!nameOk && <p id="nickname-hint" className="pick__hint">Type your name to play</p>}
+        <button type="button" className="btn-primary" onClick={onPlay} disabled={!nameOk}>Play</button>
       </div>
     </main>
   )
