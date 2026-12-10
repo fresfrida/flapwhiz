@@ -132,3 +132,4 @@
 .pick__lb-link { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); }
 .pick__lb-link img { height: 44px; width: auto; }
 .btn-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.pick__music { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }

@@ -5,6 +5,7 @@ import { cleanNickname } from '../data/nickname.ts'
 import { LEADERBOARD_BADGE, LOGO, SKINS } from '../config/skins.ts'
 import { Lock } from '../components/art/Lock'
 import { UnlockPanel } from '../components/UnlockPanel'
+import { MusicToggle } from '../components/MusicToggle'
 import { useUnlock } from '../data/useUnlock.ts'
 import './pick.css'
 
@@ -32,6 +33,7 @@ export function PickScreen({ settings, onChange, nickname, onNicknameChange, onP
   return (
     <main className="pick">
       <header className="pick__header">
+        <MusicToggle className="pick__music" />
         <h1 className="pick__title">
           <img className="pick__logo pixel" src={LOGO.src} width={LOGO.width} height={LOGO.height} alt="PlayWhiz" />
         </h1>

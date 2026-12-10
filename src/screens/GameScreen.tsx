@@ -7,6 +7,7 @@ import { Road } from '../components/art/Road'
 import { SkyBackground } from '../components/art/SkyBackground'
 import { Avatar } from '../components/Avatar'
 import { Hearts } from '../components/Hearts'
+import { MusicToggle } from '../components/MusicToggle'
 import './game.css'
 
 interface Props {
@@ -24,7 +25,10 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
   return (
     <div className={`game game--${settings.avatar}`} style={style}>
       <header className="game__bar">
-        <button type="button" className="game__quit" onClick={onQuit} aria-label="Quit game">✕</button>
+        <div className="game__bar-left">
+          <button type="button" className="game__quit" onClick={onQuit} aria-label="Quit game">✕</button>
+          <MusicToggle />
+        </div>
         <Hearts lives={g.lives} />
         <div className="game__score" aria-label={`Score ${g.score}`}>★ {g.score}</div>
       </header>

@@ -132,3 +132,4 @@
 @media (prefers-reduced-motion: reduce) {
   .avatar--bird .avatar__sprite { animation: none; }
 }
+.game__bar-left { display: flex; gap: var(--space-8); }
