@@ -19,6 +19,8 @@ const emit = () => listeners.forEach((l) => l())
 
 function schedule() {
   if (!ctx || !rig) return
+  // If the timer was late (busy or throttled tab), skip ahead instead of firing a clump of past notes.
+  if (nextTime < ctx.currentTime) nextTime = ctx.currentTime + 0.05
   while (nextTime < ctx.currentTime + LOOKAHEAD_S) {
     scheduleEighth(rig, step, nextTime)
     nextTime += EIGHTH_S
@@ -74,6 +76,19 @@ function silence() {
     stopScheduler()
     void ctx?.suspend().catch(() => {})
   }, MUSIC_FADE_MS + 50)
+}
+
+/**
+ * Runs a sound effect on the shared context, through the same master, only when sound is On
+ * and the context is running. Never starts audio by itself (effects are not taps).
+ */
+export function withSfx(play: (ctx: AudioContext, out: AudioNode) => void) {
+  if (!on || !ctx || !master || ctx.state !== 'running') return
+  try {
+    play(ctx, master)
+  } catch (e) {
+    console.warn('Sound effect failed', e)
+  }
 }
 
 export function isMusicOn(): boolean {

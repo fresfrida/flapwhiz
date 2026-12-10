@@ -13,6 +13,20 @@ export interface Rig {
   ctx: BaseAudioContext
   bus: AudioNode
   noise: AudioBuffer
+  /** Shared voice filters, created once (per-hit filters piled up on the bus). */
+  bassLp: BiquadFilterNode
+  chopLp: BiquadFilterNode
+  clapBp: BiquadFilterNode
+  hatHp: BiquadFilterNode
+}
+
+function makeFilter(ctx: BaseAudioContext, to: AudioNode, type: BiquadFilterType, freq: number, q?: number): BiquadFilterNode {
+  const f = ctx.createBiquadFilter()
+  f.type = type
+  f.frequency.value = freq
+  if (q !== undefined) f.Q.value = q
+  f.connect(to)
+  return f
 }
 
 /** Bus -> lowpass -> compressor -> out. Returns the rig whose bus the voices play into. */
@@ -29,7 +43,15 @@ export function buildRig(ctx: BaseAudioContext, out: AudioNode): Rig {
   const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
   const d = noise.getChannelData(0)
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
-  return { ctx, bus: lp, noise }
+  return {
+    ctx,
+    bus: lp,
+    noise,
+    bassLp: makeFilter(ctx, lp, 'lowpass', V.bass.lowpassHz),
+    chopLp: makeFilter(ctx, lp, 'lowpass', V.chop.lowpassHz),
+    clapBp: makeFilter(ctx, lp, 'bandpass', V.clap.bandpassHz, V.clap.q),
+    hatHp: makeFilter(ctx, lp, 'highpass', V.hat.highpassHz),
+  }
 }
 
 function env(ctx: BaseAudioContext, at: number): GainNode {
@@ -79,15 +101,6 @@ function sparkle(r: Rig, midi: number, at: number) {
   o.stop(at + V.sparkle.attackS + V.sparkle.decayS + 0.01)
 }
 
-function filtered(r: Rig, type: BiquadFilterType, freq: number, q?: number): BiquadFilterNode {
-  const f = r.ctx.createBiquadFilter()
-  f.type = type
-  f.frequency.value = freq
-  if (q !== undefined) f.Q.value = q
-  f.connect(r.bus)
-  return f
-}
-
 function bass(r: Rig, midi: number, at: number) {
   const o = r.ctx.createOscillator()
   o.type = 'square'
@@ -95,7 +108,7 @@ function bass(r: Rig, midi: number, at: number) {
   const g = env(r.ctx, at)
   g.gain.linearRampToValueAtTime(V.bass.level, at + 0.003)
   g.gain.linearRampToValueAtTime(0, at + V.bass.decayS)
-  o.connect(g).connect(filtered(r, 'lowpass', V.bass.lowpassHz))
+  o.connect(g).connect(r.bassLp)
   o.start(at)
   o.stop(at + V.bass.decayS + 0.01)
 }
@@ -104,7 +117,7 @@ function chop(r: Rig, triad: readonly number[], at: number) {
   const g = env(r.ctx, at)
   g.gain.linearRampToValueAtTime(V.chop.level, at + 0.003)
   g.gain.linearRampToValueAtTime(0, at + V.chop.lengthS)
-  g.connect(filtered(r, 'lowpass', V.chop.lowpassHz))
+  g.connect(r.chopLp)
   for (const n of triad) {
     const o = r.ctx.createOscillator()
     o.type = 'square'
@@ -175,7 +188,7 @@ export function scheduleEighth(r: Rig, step: number, at: number) {
   const offBeat = inBar % 2 === 1
   if (offBeat) chop(r, MUSIC_TRIADS[chord], at)
   if (inBar === 0 || inBar === 4) kick(r, at)
-  if (inBar === 2 || inBar === 6) noiseHit(r, at, filtered(r, 'bandpass', V.clap.bandpassHz, V.clap.q), V.clap.level, V.clap.decayS)
-  if (offBeat || i >= MUSIC_SECTION_B_START) noiseHit(r, at, filtered(r, 'highpass', V.hat.highpassHz), V.hat.level, V.hat.lengthS)
+  if (inBar === 2 || inBar === 6) noiseHit(r, at, r.clapBp, V.clap.level, V.clap.decayS)
+  if (offBeat || i >= MUSIC_SECTION_B_START) noiseHit(r, at, r.hatHp, V.hat.level, V.hat.lengthS)
   if (i === MUSIC_SECTION_B_START - 1 || i === LOOP_EIGHTHS - 1) bell(r, at)
 }
