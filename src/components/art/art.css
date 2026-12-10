@@ -1,0 +1,46 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--art-sky-top), var(--art-sky-bottom));
+}
+.sky__cloud {
+  position: absolute;
+  width: 34%;
+  max-width: 160px;
+  opacity: 0.9;
+  animation: sky-drift 40s linear infinite;
+  will-change: transform;
+}
+.sky__cloud--1 { top: 18%; left: 0; animation-duration: 46s; }
+.sky__cloud--2 { top: 44%; left: 0; animation-duration: 60s; animation-delay: -22s; width: 26%; }
+.sky__cloud--3 { top: 70%; left: 0; animation-duration: 52s; animation-delay: -40s; }
+@keyframes sky-drift {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(400%, 0, 0); }
+}
+
+.burst {
+  width: 72px;
+  animation: burst-pop 500ms ease-out forwards;
+}
+@keyframes burst-pop {
+  0% { transform: scale(0.2); opacity: 1; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.puff {
+  width: 84px;
+  animation: puff-rise 600ms ease-out forwards;
+}
+@keyframes puff-rise {
+  /* Offset up and right of the avatar (translate 24px,-28px; scale 0.8) so the avatar stays visible. */
+  0% { transform: translate3d(24px, -28px, 0) scale(0.5); opacity: 0.95; }
+  100% { transform: translate3d(24px, -52px, 0) scale(0.96); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__cloud { animation-play-state: paused; }
+  .burst, .puff { animation-duration: 1ms; animation-fill-mode: none; }
+}

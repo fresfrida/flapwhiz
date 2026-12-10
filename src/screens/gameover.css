@@ -1,0 +1,79 @@
+.over {
+  max-width: var(--play-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-32) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-24);
+}
+.over__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-surface);
+  box-shadow: 0 6px 0 var(--art-outline);
+}
+.over__title { margin: 0; font-size: var(--font-48); font-weight: 600; color: var(--color-primary); }
+.over__sprite { height: 96px; width: auto; }
+.over__score { margin: 0; font-size: var(--font-72); font-weight: 600; line-height: 1; }
+.over__text { margin: 0; font-size: var(--font-20); color: var(--color-muted); text-align: center; }
+.over__actions { display: flex; flex-direction: column; gap: var(--space-12); }
+.save { margin: 0; font-size: var(--font-20); font-weight: 600; text-align: center; }
+.save p { margin: 0; }
+.save--busy { color: var(--color-muted); }
+.save--ok { color: var(--color-success); }
+.save--warn { color: var(--color-text); display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.save--warn p { color: var(--color-text); }
+.save__retry {
+  min-height: var(--tap-min);
+  padding: var(--space-8) var(--space-16);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-danger);
+  color: var(--color-surface);
+  font-size: var(--font-16);
+  font-weight: 600;
+  cursor: pointer;
+}
+.save--warn .save__retry { background: var(--color-surface); color: var(--color-text); }
+.over__cheer { margin: 0; font-size: var(--font-24); font-weight: 600; color: var(--color-accent); text-align: center; }
+.over__score-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-width: 140px; min-height: 120px; }
+.over__burst { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.over__burst .burst { width: 140px; animation: over-burst 500ms ease-out forwards; }
+.over__score-wrap .over__score { position: relative; }
+@keyframes over-burst {
+  0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .over__burst .burst { animation: none; }
+}
+
+/* Practice report for parents and tutors */
+.report {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-12);
+  background: color-mix(in srgb, var(--color-bg-sky) 50%, var(--color-surface));
+  text-align: left;
+}
+.report__line, .report__label { margin: 0; font-size: var(--font-18); font-weight: 600; }
+.report__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.report__chip {
+  padding: var(--space-4) var(--space-12);
+  border: 2px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-18);
+  font-weight: 600;
+}

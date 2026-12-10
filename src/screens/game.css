@@ -1,0 +1,225 @@
+.game {
+  height: 100dvh;
+  max-width: var(--play-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  padding-top: max(var(--space-8), env(safe-area-inset-top));
+  padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+}
+.game__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.game__quit {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-20);
+  cursor: pointer;
+}
+.hearts { display: flex; gap: var(--space-4); }
+.game__score {
+  min-width: 72px;
+  padding: var(--space-4) var(--space-12);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-24);
+  font-weight: 600;
+  text-align: center;
+}
+.game__question {
+  padding: var(--space-8) var(--space-16);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-surface);
+  font-size: var(--font-48);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+.game__field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  contain: strict;
+}
+.game__wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128px;
+  will-change: transform;
+  transform: translate3d(0, -200px, 0);
+  z-index: 1;
+}
+.avatar-track {
+  position: absolute;
+  bottom: var(--space-24);
+  left: var(--lane-inset);
+  width: calc((100% - 2 * var(--lane-inset)) / 4);
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  z-index: 2;
+}
+/* On a right answer the avatar passes behind the wall, so the picked number stays readable. */
+.avatar-track--through { z-index: 0; }
+.avatar { display: flex; align-items: center; justify-content: center; }
+.avatar--bird .avatar__sprite { width: 72px; animation: bird-bob 600ms ease-in-out infinite alternate; }
+.avatar--car .avatar__sprite { width: 72px; }
+.avatar--right { animation: avatar-pass var(--motion-slow) ease-out; }
+.avatar--wrong { animation: avatar-shake 300ms linear; }
+.avatar__fx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+@keyframes bird-bob {
+  from { transform: translate3d(0, -3px, 0); }
+  to { transform: translate3d(0, 3px, 0); }
+}
+@keyframes avatar-pass {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -24px, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes avatar-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-8px, 0, 0); }
+  40% { transform: translate3d(8px, 0, 0); }
+  60% { transform: translate3d(-6px, 0, 0); }
+  80% { transform: translate3d(6px, 0, 0); }
+}
+.game__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+.game__steer {
+  height: 64px;
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--font-32);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.game--car .game__steer { background: var(--color-accent); }
+.game__steer:active { transform: translate3d(0, 2px, 0); }
+
+@media (max-height: 700px) {
+  .game__question { font-size: var(--font-32); }
+  .game__steer { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar--bird .avatar__sprite { animation: none; }
+}
+.game__bar-left { display: flex; gap: var(--space-8); }
+
+/* "Uh oh!" bubble above the avatar on a wrong answer (shown for the 650ms result pause). */
+.uhoh {
+  position: absolute;
+  bottom: calc(100% + var(--space-8));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-4) var(--space-12);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-20);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: uhoh-pop 160ms ease-out;
+}
+.uhoh::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--art-outline);
+}
+@keyframes uhoh-pop {
+  from { transform: translateX(-50%) scale(0.8); }
+  to { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uhoh { animation: none; }
+}
+
+/* Level chip next to the score, and the level-up banner */
+.game__bar-right { display: flex; align-items: center; gap: var(--space-8); }
+.game__level {
+  padding: var(--space-4) var(--space-8);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: var(--font-16);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.levelup {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: var(--space-8) var(--space-16);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-board-gold);
+  color: var(--color-text);
+  font-size: var(--font-32);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: uhoh-pop 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .levelup { animation: none; }
+}
+
+/* Correct fact after a wrong answer */
+.factcard {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: var(--space-12) var(--space-24);
+  border: 4px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-40);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: uhoh-pop 200ms ease-out;
+}
+.factcard__answer { color: color-mix(in srgb, var(--color-success) 72%, black); }
+@media (prefers-reduced-motion: reduce) {
+  .factcard { animation: none; }
+}
