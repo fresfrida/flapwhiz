@@ -21,8 +21,8 @@ export async function POST(request: Request): Promise<Response> {
       }],
       client_reference_id: ctx.userId,
       metadata: { user_id: ctx.userId },
-      success_url: `${origin}/?${UNLOCK_QUERY_PARAM}={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/?${UNLOCK_QUERY_PARAM}=${UNLOCK_CANCELLED}`,
+      success_url: `${origin}/pick?${UNLOCK_QUERY_PARAM}={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/pick?${UNLOCK_QUERY_PARAM}=${UNLOCK_CANCELLED}`,
     })
     if (!session.url) return apiError(502, 'Stripe returned no checkout URL')
     return json<CheckoutResponse>({ url: session.url })
