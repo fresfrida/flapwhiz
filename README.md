@@ -2,7 +2,9 @@
 
 # PlayWhiz
 
-**A times tables game for kids under 10: fly a bird or drive a car through the hole with the right answer.** No sign-up, no downloads, no ads. Open the link and play.
+**A game for primary school kids to practise multiplication and division: fly a bird or drive a car and pick the right answer.** No sign-up, no downloads, no ads. Open the link and play.
+
+Coming soon: more subjects.
 
 **Play it now: [playwhiz.vercel.app](https://playwhiz.vercel.app)** (works on phones, tablets and laptops, and can be added to the home screen)
 
