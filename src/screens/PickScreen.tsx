@@ -4,6 +4,8 @@ import { FREE_SKINS, NICKNAME_MAX, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../c
 import { cleanNickname } from '../data/nickname.ts'
 import { LOGO, SKINS } from '../config/skins.ts'
 import { Lock } from '../components/art/Lock'
+import { UnlockPanel } from '../components/UnlockPanel'
+import { useUnlock } from '../data/useUnlock.ts'
 import './pick.css'
 
 interface Props {
@@ -24,6 +26,7 @@ const TABLES = Array.from({ length: TABLE_MAX - TABLE_MIN + 1 }, (_, i) => TABLE
 
 export function PickScreen({ settings, onChange, nickname, onNicknameChange, onPlay }: Props) {
   const nameOk = cleanNickname(nickname).length > 0
+  const { unlocked, phase, buy } = useUnlock()
   const pickAvatar = (avatar: Avatar) => onChange((s) => ({ ...s, avatar, skin: FREE_SKINS[avatar] }))
 
   return (
@@ -40,7 +43,8 @@ export function PickScreen({ settings, onChange, nickname, onNicknameChange, onP
           {AVATARS.map((avatar) => {
             const free = SKINS[FREE_SKINS[avatar]]
             const paid = SKINS[PAID_SKINS[avatar]]
-            const selected = settings.avatar === avatar
+            const selected = settings.skin === free.skin
+            const paidSelected = settings.skin === paid.skin
             return (
               <div key={avatar} className="pick__avatar-col">
                 <button
@@ -52,14 +56,27 @@ export function PickScreen({ settings, onChange, nickname, onNicknameChange, onP
                   <img className="card__sprite pixel" src={free.pickSprite} alt="" />
                   <span className="card__name">{AVATAR_LABEL[avatar]}</span>
                 </button>
-                <button type="button" className="locked" disabled aria-label={`${paid.label}, locked`}>
-                  <img className="locked__sprite pixel" src={paid.pickSprite} alt="" />
-                  <Lock />
-                </button>
+                {unlocked ? (
+                  <button
+                    type="button"
+                    className={`locked locked--open${paidSelected ? ' locked--on' : ''}`}
+                    aria-pressed={paidSelected}
+                    onClick={() => onChange((s) => ({ ...s, avatar, skin: paid.skin }))}
+                  >
+                    <img className="locked__sprite pixel" src={paid.pickSprite} alt="" />
+                    <span>{paid.label}</span>
+                  </button>
+                ) : (
+                  <button type="button" className="locked" disabled aria-label={`${paid.label}, locked`}>
+                    <img className="locked__sprite pixel" src={paid.pickSprite} alt="" />
+                    <Lock />
+                  </button>
+                )}
               </div>
             )
           })}
         </div>
+        <UnlockPanel unlocked={unlocked} phase={phase} onBuy={() => void buy()} />
       </section>
 
       <section className="pick__step" aria-labelledby="step-topic">
