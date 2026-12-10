@@ -33,7 +33,7 @@ export interface RunResult {
   stats: RunStats
 }
 
-/** public.scores row (see advisor/sql-01-scores-profiles.sql). */
+/** public.scores row (see docs/sql/01-scores-profiles.sql). */
 export interface ScoreRow {
   id: number
   user_id: string
