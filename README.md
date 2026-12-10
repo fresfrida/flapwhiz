@@ -11,7 +11,7 @@
 | Who it is for | Children practising multiplication and division, at home or in class |
 | What they practise | × and ÷, any times table from 2 to 12 |
 | Sign-up | None. Players type a nickname; the app signs them in silently |
-| Class leaderboard | A big-screen page for the classroom projector, top 10, updates every 3 seconds |
+| Class leaderboard | A big-screen page for the classroom projector: today's top 10 (each player's best run) and the class total, updates every 3 seconds |
 | Extras | Two blue avatars, unlocked with a Stripe payment in **test mode** (no real money) |
 | Built for | A 75-minute solo hackathon build on 10 December 2026 |
 
@@ -25,14 +25,14 @@ Times tables stick through practice, and practice sticks when it feels like play
 
 1. **Pick a player:** the pink bird or the pink car.
 2. **Pick the maths:** × or ÷, and a times table from 2 to 12.
-3. **Play:** a question appears at the top, and a wall with 4 numbered holes (or 4 tunnels for the car) moves toward you. Tap the right number, or steer left and right. Right answer: you fly through and score. Wrong answer: you lose one of 3 lives.
-4. **Out of lives:** your score is saved to the class leaderboard.
+3. **Play:** a question appears at the top, and a wall with 4 numbered holes (or 4 tunnels for the car) moves toward you. Tap the right number, or steer left and right. Right answer: you fly through and score. Wrong answer: you lose one of 3 lives, the full correct fact is shown, and that question comes back a few turns later. Every 5 right answers the level goes up and the walls come faster.
+4. **Out of lives:** your score is saved to the class leaderboard, and a practice report shows how many you got right and the facts to practise next.
 
 The questions and the three wrong answers are made by the game itself, so every round is fresh. No AI and no teacher uploads are needed.
 
 ## For teachers
 
-Open **[playwhiz.vercel.app/leaderboard](https://playwhiz.vercel.app/leaderboard)** on the classroom screen. It shows the top 10 in large, high-contrast text that can be read from the back of the room, and refreshes every 3 seconds as children finish their runs. Print the poster above (it has a "Scan to play" QR code) so children can join from a tablet.
+Open **[playwhiz.vercel.app/leaderboard](https://playwhiz.vercel.app/leaderboard)** on the classroom screen. It shows today's top 10 (each player's best run since midnight) in large, high-contrast text that can be read from the back of the room, plus the class total of right answers today, and refreshes every 3 seconds as children finish their runs. Print the poster above (it has a "Scan to play" QR code) so children can join from a tablet.
 
 ## What makes it feel good to play
 
@@ -46,7 +46,7 @@ Open **[playwhiz.vercel.app/leaderboard](https://playwhiz.vercel.app/leaderboard
 ```
 Phone or laptop (React app, installable PWA)
   ├─ game logic in the browser: questions, answers, lives, score
-  ├─ Supabase: silent sign-in, saves one score per run, reads the top 10
+  ├─ Supabase: silent sign-in, saves one score per run, reads today's scores for the leaderboard
   └─ Vercel server functions
        ├─ /api/checkout        creates a Stripe Checkout page (test mode only)
        └─ /api/confirm-unlock  asks Stripe if it was paid, then unlocks the blue avatars
@@ -99,14 +99,14 @@ Checked on every change, with real output:
 You need Node.js 24, a free Supabase project and a Stripe account in test mode.
 
 ```bash
-git clone https://github.com/fresfrida/flapwhiz.git
-cd flapwhiz
+git clone https://github.com/fresfrida/playwhiz.git
+cd playwhiz
 npm ci
 cp .env.example .env.local
 npm run dev
 ```
 
-Fill `.env.local` with your own values (names are in `.env.example`; never commit real keys). Database setup and hosting are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Fill `.env.local` with your own values (names are in `.env.example`; never commit real keys). To set up the database, run `docs/sql/01-scores-profiles.sql` and then `docs/sql/02-grants.sql` once in the Supabase SQL editor, and turn on anonymous sign-in under Authentication. Hosting is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Credits
 
