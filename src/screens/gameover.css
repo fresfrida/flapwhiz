@@ -42,3 +42,16 @@
   cursor: pointer;
 }
 .save--warn .save__retry { background: var(--color-surface); color: var(--color-text); }
+.over__cheer { margin: 0; font-size: var(--font-24); font-weight: 600; color: var(--color-accent); text-align: center; }
+.over__score-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-width: 140px; min-height: 120px; }
+.over__burst { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.over__burst .burst { width: 140px; animation: over-burst 500ms ease-out forwards; }
+.over__score-wrap .over__score { position: relative; }
+@keyframes over-burst {
+  0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .over__burst .burst { animation: none; }
+}
