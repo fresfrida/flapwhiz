@@ -42,3 +42,23 @@ export interface ProfileRow {
   stripe_session_id: string | null
   updated_at: string
 }
+
+/** POST /api/checkout response. */
+export interface CheckoutResponse {
+  url: string
+}
+
+/** POST /api/confirm-unlock request body. */
+export interface ConfirmUnlockRequest {
+  sessionId: string
+}
+
+/** POST /api/confirm-unlock response. */
+export interface ConfirmUnlockResponse {
+  unlocked: boolean
+}
+
+/** Error body for every /api/* failure. */
+export interface ApiError {
+  error: string
+}
