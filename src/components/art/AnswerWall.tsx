@@ -46,8 +46,9 @@ function HillBand() {
 function CloudHole() {
   return (
     <svg className="slot__art" viewBox="0 0 80 96" shapeRendering="crispEdges" aria-hidden="true">
-      <PixelRects rects={ellipseRows(40, 52, 34, 40, 4)} fill="var(--art-hole-rim)" />
-      <PixelRects rects={ellipseRows(40, 54, 30, 36, 4)} fill="var(--art-hole)" />
+      <PixelRects rects={ellipseRows(40, 52, 36, 42, 4)} fill="var(--art-cloud-shade)" />
+      <PixelRects rects={ellipseRows(40, 52, 34, 40, 4)} fill="var(--art-cloud)" />
+      <PixelRects rects={ellipseRows(40, 54, 30, 36, 4)} fill="var(--art-hole-sky)" />
     </svg>
   )
 }
