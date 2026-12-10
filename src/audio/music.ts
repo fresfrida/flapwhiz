@@ -1,16 +1,13 @@
-import {
-  MUSIC_BASS, MUSIC_BASS_LEVEL, MUSIC_BASS_NOTE_EIGHTHS, MUSIC_BASS_WAVE, MUSIC_DING_EVERY_EIGHTHS,
-  MUSIC_DING_LEVEL, MUSIC_DING_NOTE, MUSIC_DING_NOTE_EIGHTHS, MUSIC_DING_WAVE, MUSIC_FADE_MS,
-  MUSIC_MASTER_GAIN, MUSIC_MELODY, MUSIC_MELODY_LEVEL, MUSIC_MELODY_WAVE, MUSIC_TEMPO_BPM,
-} from '../config/audio.ts'
+import { MUSIC_FADE_MS, MUSIC_MASTER_GAIN } from '../config/audio.ts'
+import { buildRig, EIGHTH_S, scheduleEighth, type Rig } from './arrangement.ts'
 import { loadMusicOn, storeMusicOn } from '../data/musicPref.ts'
 
 const LOOKAHEAD_S = 0.15
 const TICK_MS = 25
-const EIGHTH_S = 60 / MUSIC_TEMPO_BPM / 2
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
+let rig: Rig | null = null
 let timer = 0
 let step = 0
 let nextTime = 0
@@ -20,35 +17,10 @@ let on = loadMusicOn()
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 
-function hz(midi: number): number {
-  return 440 * 2 ** ((midi - 69) / 12)
-}
-
-function note(midi: number, at: number, dur: number, wave: OscillatorType, level: number) {
-  if (!ctx || !master || midi <= 0) return
-  const osc = ctx.createOscillator()
-  const env = ctx.createGain()
-  osc.type = wave
-  osc.frequency.setValueAtTime(hz(midi), at)
-  // Short attack and release so notes never click.
-  env.gain.setValueAtTime(0, at)
-  env.gain.linearRampToValueAtTime(level, at + 0.01)
-  env.gain.setValueAtTime(level, at + dur * 0.7)
-  env.gain.linearRampToValueAtTime(0, at + dur * 0.95)
-  osc.connect(env).connect(master)
-  osc.start(at)
-  osc.stop(at + dur)
-}
-
 function schedule() {
-  if (!ctx) return
+  if (!ctx || !rig) return
   while (nextTime < ctx.currentTime + LOOKAHEAD_S) {
-    const i = step % MUSIC_MELODY.length
-    note(MUSIC_MELODY[i], nextTime, EIGHTH_S, MUSIC_MELODY_WAVE, MUSIC_MELODY_LEVEL)
-    if (i % 2 === 0) note(MUSIC_BASS[i / 2], nextTime, EIGHTH_S * MUSIC_BASS_NOTE_EIGHTHS, MUSIC_BASS_WAVE, MUSIC_BASS_LEVEL)
-    if (i % MUSIC_DING_EVERY_EIGHTHS === MUSIC_DING_EVERY_EIGHTHS - 1) {
-      note(MUSIC_DING_NOTE, nextTime, EIGHTH_S * MUSIC_DING_NOTE_EIGHTHS, MUSIC_DING_WAVE, MUSIC_DING_LEVEL)
-    }
+    scheduleEighth(rig, step, nextTime)
     nextTime += EIGHTH_S
     step++
   }
@@ -77,6 +49,7 @@ function play() {
       master = ctx.createGain()
       master.gain.value = 0
       master.connect(ctx.destination)
+      rig = buildRig(ctx, master)
     }
     void ctx.resume().catch(() => {})
     const t = ctx.currentTime
