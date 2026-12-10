@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameSettings, Question, RunResult } from '../../shared/types.ts'
 import {
-  LIVES, POINTS_PER_CORRECT, RESULT_PAUSE_MS, ROAD_SPEED, ROAD_TILE_PX, TAP_RESOLVE_MS,
+  LIVES, POINTS_PER_CORRECT, RESULT_PAUSE_MS, ROAD_SPEED, ROAD_TILE_PX, TAP_RESOLVE_MS, WRONG_PAUSE_MS,
 } from '../config/game.ts'
 import { makeQuestion } from './questions.ts'
 import { clampLane } from './lanes.ts'
@@ -150,7 +150,7 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
         setLives(r.lives)
         setPhase('wrong')
       }
-      r.phaseUntil = t + RESULT_PAUSE_MS
+      r.phaseUntil = t + (r.phase === 'right' ? RESULT_PAUSE_MS : WRONG_PAUSE_MS)
     }
 
     const frame = (t: number) => {

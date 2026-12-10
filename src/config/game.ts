@@ -20,6 +20,8 @@ export const LEVEL_BANNER_MS = 1000
 export const TAP_RESOLVE_MS = 400
 /** Pause after a right or wrong answer before the next wall appears. */
 export const RESULT_PAUSE_MS = 650
+/** After a wrong answer: long enough to read the correct fact card. */
+export const WRONG_PAUSE_MS = 1600
 export const POINTS_PER_CORRECT = 1
 
 export const FREE_SKINS: Record<Avatar, Skin> = { bird: 'bird-pink', car: 'car-pink' }

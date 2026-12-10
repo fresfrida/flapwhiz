@@ -10,6 +10,7 @@ import { Hearts } from '../components/Hearts'
 import { MusicToggle } from '../components/MusicToggle'
 import { playLevelUp, playUhOh } from '../audio/sfx.ts'
 import { LevelUpBanner } from '../components/LevelUpBanner'
+import { FactCard } from '../components/FactCard'
 import { LEVEL_BANNER_MS, POINTS_PER_CORRECT } from '../config/game.ts'
 import { levelFor } from '../game/levels.ts'
 import './game.css'
@@ -71,6 +72,7 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
           />
         </div>
         {bannerLevel !== null && <LevelUpBanner level={bannerLevel} />}
+        {g.phase === 'wrong' && <FactCard question={g.question} />}
         <Avatar ref={g.avatarRef} skin={settings.skin} phase={g.phase} />
       </div>
 
