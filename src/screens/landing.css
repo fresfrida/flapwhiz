@@ -76,7 +76,7 @@
   padding: 10px;
   border-radius: 40px;
   background: var(--color-board-bg);
-  box-shadow: 0 16px 40px color-mix(in srgb, var(--art-outline) 30%, transparent);
+  box-shadow: var(--shadow-phone);
 }
 .phone__notch {
   position: absolute;
@@ -125,9 +125,9 @@
 .phone__wall .slot__number { min-width: 36px; font-size: var(--font-16); border-width: 2px; padding: 0 var(--space-4); }
 .phone__bird {
   position: absolute;
-  bottom: 9%;
-  width: 56px;
-  margin-left: -28px;
+  top: calc(44% + 88px + var(--space-4));
+  width: 64px;
+  margin-left: -32px;
   animation: phone-bob 700ms ease-in-out infinite alternate;
 }
 @keyframes phone-bob {
@@ -167,11 +167,11 @@
   border-radius: var(--radius-12);
   background: var(--color-accent);
   color: var(--color-surface);
-  font-size: var(--font-24);
+  font-size: var(--font-28);
   font-weight: 600;
 }
 .feature__title { margin: 0; font-size: var(--font-20); font-weight: 600; }
-.feature__text { margin: 0; font-size: var(--font-18); color: var(--color-muted); line-height: 1.4; }
+.feature__text { margin: 0; font-size: var(--font-16); color: var(--color-muted); line-height: 1.4; }
 
 /* Footer */
 .site-footer { background: var(--color-board-bg); color: var(--color-board-text); }
@@ -212,8 +212,8 @@
   .hero__reassure { text-align: left; }
   .phone { width: 300px; }
   .phone__wall { height: 104px; }
+  .phone__bird { top: calc(44% + 104px + var(--space-4)); }
   .features { grid-template-columns: repeat(3, 1fr); padding: 0 var(--space-32); gap: var(--space-24); }
-  .feature__text { font-size: var(--font-20); }
   .site-footer__inner { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-24) var(--space-32); }
   .site-footer__logo { align-self: center; }
 }
