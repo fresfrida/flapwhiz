@@ -14,7 +14,7 @@ interface Props {
 export function Avatar({ skin, phase, ref }: Props) {
   const info = SKINS[skin]
   return (
-    <div className="avatar-track" ref={ref}>
+    <div className={`avatar-track${phase === 'right' ? ' avatar-track--through' : ''}`} ref={ref}>
       <div className={`avatar avatar--${info.avatar} avatar--${phase}`}>
         <img className="avatar__sprite pixel" src={info.playSprite} alt={info.label} />
       </div>

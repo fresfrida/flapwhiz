@@ -76,6 +76,8 @@
   will-change: transform;
   z-index: 2;
 }
+/* On a right answer the avatar passes behind the wall, so the picked number stays readable. */
+.avatar-track--through { z-index: 0; }
 .avatar { display: flex; align-items: center; justify-content: center; }
 .avatar--bird .avatar__sprite { width: 72px; animation: bird-bob 600ms ease-in-out infinite alternate; }
 .avatar--car .avatar__sprite { width: 72px; }
