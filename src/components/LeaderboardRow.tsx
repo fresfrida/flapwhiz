@@ -12,7 +12,7 @@ export const LeaderboardRow = memo(function LeaderboardRow({ rank, row }: Props)
       <span className="lb-row__rank">{rank}</span>
       <img className="lb-row__sprite pixel" src={skin?.pickSprite} alt={skin?.label ?? row.avatar} />
       <span className="lb-row__name">{row.nickname}</span>
-      <span className="lb-row__topic" aria-label={`${row.topic === 'multiplication' ? 'times' : 'divide by'} ${row.times_table}`}>{sign}{row.times_table}</span>
+      <span className="lb-row__topic" aria-label={`${row.topic === 'multiplication' ? 'times' : 'divide by'} ${row.times_table}`}>{sign} {row.times_table}</span>
       <span className="lb-row__score">{row.score}</span>
     </li>
   )

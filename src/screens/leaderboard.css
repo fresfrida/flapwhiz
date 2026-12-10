@@ -65,7 +65,7 @@
 .lb-row__rank { text-align: right; color: var(--color-board-gold); }
 .lb-row__sprite { width: 40px; height: 40px; object-fit: contain; }
 .lb-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-row__topic { color: var(--color-accent); }
+.lb-row__topic { color: var(--color-board-text); min-width: 4ch; text-align: right; white-space: nowrap; }
 .lb-row__score { min-width: 3ch; text-align: right; }
 .lb-row--first {
   border-color: var(--color-board-gold);
@@ -98,7 +98,7 @@
     line-height: 1;
   }
   .lb-row__sprite { width: 56px; height: 56px; }
-  .lb-row__topic { font-size: var(--font-32); }
+  .lb-row__topic { font-size: var(--font-32); min-width: 5ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lb-row--skeleton { animation: none; }
