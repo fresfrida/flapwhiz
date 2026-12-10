@@ -78,7 +78,7 @@
 }
 .avatar { display: flex; align-items: center; justify-content: center; }
 .avatar--bird .avatar__sprite { width: 72px; animation: bird-bob 600ms ease-in-out infinite alternate; }
-.avatar--car .avatar__sprite { width: 80px; transform: rotate(-90deg); }
+.avatar--car .avatar__sprite { width: 72px; }
 .avatar--right { animation: avatar-pass var(--motion-slow) ease-out; }
 .avatar--wrong { animation: avatar-shake 300ms linear; }
 .avatar__fx {
