@@ -8,7 +8,7 @@
 - Known risks: see `docs/KANBAN.md` Backlog (security to-do).
 
 ## For a new Coder session
-- Repo: `builderDay/`, branch `event/playwhiz`. Never commit to main; never force-push.
+- Repo: github.com/fresfrida/flapwhiz (local folder `builderDay/`), branch `main`. Never commit to main directly; never force-push.
 - Where things are: game rules `src/config/`, pure logic `src/game/`, Supabase/API calls `src/data/`, UI `src/screens/` + `src/components/`, shared types `shared/types.ts`, server functions `api/`.
 - Checks before every report: `npm run lint && npm run typecheck && npm run build`.
 - Scratch, screenshots, briefs and reports go in `../advisor/`, never the repo.
