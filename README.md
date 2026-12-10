@@ -99,8 +99,8 @@ Checked on every change, with real output:
 You need Node.js 24, a free Supabase project and a Stripe account in test mode.
 
 ```bash
-git clone https://github.com/fresfrida/builderDay.git
-cd builderDay
+git clone https://github.com/fresfrida/flapwhiz.git
+cd flapwhiz
 npm ci
 cp .env.example .env.local
 npm run dev
