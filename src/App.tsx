@@ -15,8 +15,18 @@ function readPath(): Path {
   return p === '/play' || p === '/over' ? p : '/'
 }
 
+/** On first load there is no finished run yet, so /over has nothing to show: start at the picker. */
+function initialPath(): Path {
+  const p = readPath()
+  if (p === '/over') {
+    window.history.replaceState(null, '', '/')
+    return '/'
+  }
+  return p
+}
+
 export default function App() {
-  const [path, setPath] = useState<Path>(readPath)
+  const [path, setPath] = useState<Path>(initialPath)
   const [settings, setSettings] = useState<GameSettings>(DEFAULT_SETTINGS)
   const [result, setResult] = useState<RunResult | null>(null)
   const [runId, setRunId] = useState(0)

@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from 'react'
 import type { Avatar, GameSettings, Topic } from '../../shared/types.ts'
 import { FREE_SKINS, PAID_SKINS, TABLE_MAX, TABLE_MIN } from '../config/game.ts'
 import { SKINS } from '../config/skins.ts'
@@ -6,7 +7,7 @@ import './pick.css'
 
 interface Props {
   settings: GameSettings
-  onChange: (settings: GameSettings) => void
+  onChange: Dispatch<SetStateAction<GameSettings>>
   onPlay: () => void
 }
 
@@ -19,7 +20,7 @@ const TOPICS: { topic: Topic; label: string }[] = [
 const TABLES = Array.from({ length: TABLE_MAX - TABLE_MIN + 1 }, (_, i) => TABLE_MIN + i)
 
 export function PickScreen({ settings, onChange, onPlay }: Props) {
-  const pickAvatar = (avatar: Avatar) => onChange({ ...settings, avatar, skin: FREE_SKINS[avatar] })
+  const pickAvatar = (avatar: Avatar) => onChange((s) => ({ ...s, avatar, skin: FREE_SKINS[avatar] }))
 
   return (
     <main className="pick">
@@ -65,7 +66,7 @@ export function PickScreen({ settings, onChange, onPlay }: Props) {
               type="button"
               className={`chip${settings.topic === topic ? ' chip--on' : ''}`}
               aria-pressed={settings.topic === topic}
-              onClick={() => onChange({ ...settings, topic })}
+              onClick={() => onChange((s) => ({ ...s, topic }))}
             >
               {label}
             </button>
@@ -82,7 +83,7 @@ export function PickScreen({ settings, onChange, onPlay }: Props) {
               type="button"
               className={`chip chip--table${settings.table === table ? ' chip--on' : ''}`}
               aria-pressed={settings.table === table}
-              onClick={() => onChange({ ...settings, table })}
+              onClick={() => onChange((s) => ({ ...s, table }))}
             >
               {table}
             </button>
