@@ -133,3 +133,7 @@
 .pick__lb-link img { height: 44px; width: auto; }
 .btn-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .pick__music { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+/* Desktop: no sticky bar; Play sits right under the name field. */
+@media (min-width: 768px) {
+  .pick__play-bar { position: static; margin-top: 0; padding: var(--space-8) 0 var(--space-24); background: none; }
+}
