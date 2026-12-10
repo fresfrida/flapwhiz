@@ -1,8 +1,7 @@
 .offline-banner {
-  position: fixed;
+  /* Sticky, in the page flow: it takes its own space and never covers the header or badge. */
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 10;
   padding: var(--space-4) var(--space-12);
   padding-top: max(var(--space-4), env(safe-area-inset-top));
