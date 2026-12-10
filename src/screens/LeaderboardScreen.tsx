@@ -42,6 +42,7 @@ export function LeaderboardScreen() {
           <span className="lb__reconnecting" role="status">Reconnecting…</span>
         )}
       </header>
+      <p className="lb__rule">Today's best · one score per player</p>
       {classTotal !== null && rows !== null && rows.length > 0 && (
         <p className="lb__goal" aria-live="polite">Today our class got {classTotal} answers right!</p>
       )}

@@ -116,3 +116,6 @@
 @media (min-width: 900px) {
   .lb__goal { font-size: var(--font-40); }
 }
+
+/* Board rule, visible to the class */
+.lb__rule { margin: 0 0 var(--space-8); font-size: var(--font-18); text-align: center; opacity: 0.85; }
