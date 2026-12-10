@@ -3,7 +3,8 @@ import type { GameSettings, Question, RunResult } from '../../shared/types.ts'
 import {
   LIVES, POINTS_PER_CORRECT, RESULT_PAUSE_MS, ROAD_SPEED, ROAD_TILE_PX, TAP_RESOLVE_MS, WRONG_PAUSE_MS,
 } from '../config/game.ts'
-import { makeQuestion } from './questions.ts'
+import { makeQuestion, questionFor } from './questions.ts'
+import { newRetryQueue, recordMiss, takeDue } from './retry.ts'
 import { clampLane } from './lanes.ts'
 import { wallFallMs } from './levels.ts'
 
@@ -36,6 +37,8 @@ interface RunState {
   fieldH: number
   wallH: number
   avatarCenter: number
+  /** Index of the current question in this run (0-based). */
+  qIndex: number
 }
 
 export interface GameLoop {
@@ -72,8 +75,9 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
   const run = useRef<RunState>({
     lane: 1, x: 1, p: 0, startAt: -1, fallMs: wallFallMs(0), tapAt: null, tapP: 0,
     phase: 'falling', phaseUntil: 0, score: 0, lives: LIVES, question, lastT: -1,
-    scroll: 0, fieldH: 0, wallH: 0, avatarCenter: 0,
+    scroll: 0, fieldH: 0, wallH: 0, avatarCenter: 0, qIndex: 0,
   })
+  const retry = useRef(newRetryQueue())
 
   const steer = useCallback((delta: number) => {
     const r = run.current
@@ -125,7 +129,11 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
 
     const nextQuestion = (t: number) => {
       const r = run.current
-      const q = makeQuestion(settings.topic, settings.table, Math.random, r.question.text)
+      r.qIndex += 1
+      const due = takeDue(retry.current, r.qIndex, r.question.factor)
+      const q = due !== null
+        ? questionFor(settings.topic, settings.table, due)
+        : makeQuestion(settings.topic, settings.table, Math.random, r.question.text)
       r.question = q
       r.fallMs = wallFallMs(r.score / POINTS_PER_CORRECT)
       r.startAt = t
@@ -146,6 +154,7 @@ export function useGameLoop(settings: GameSettings, onGameOver: (result: RunResu
         setPhase('right')
       } else {
         r.lives -= 1
+        recordMiss(retry.current, r.question.factor, r.qIndex)
         r.phase = 'wrong'
         setLives(r.lives)
         setPhase('wrong')

@@ -41,14 +41,19 @@ function wrongAnswers(answer: number, step: number, rng: Rng): number[] {
  */
 export function makeQuestion(topic: Topic, table: number, rng: Rng = Math.random, previousText?: string): Question {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const n = randInt(MULTIPLIER_MIN, MULTIPLIER_MAX, rng)
-    const isMult = topic === 'multiplication'
-    const text = isMult ? `${table} × ${n} = ?` : `${table * n} ÷ ${table} = ?`
-    if (text === previousText && attempt < 19) continue
-    const answer = isMult ? table * n : n
-    const step = isMult ? table : 1
-    const choices = shuffle([answer, ...wrongAnswers(answer, step, rng)], rng)
-    return { text, answer, choices: choices as Question['choices'] }
+    const q = questionFor(topic, table, randInt(MULTIPLIER_MIN, MULTIPLIER_MAX, rng), rng)
+    if (q.text === previousText && attempt < 19) continue
+    return q
   }
   throw new Error('unreachable')
+}
+
+/** The question for one fact (table × n), with freshly shuffled choices. */
+export function questionFor(topic: Topic, table: number, n: number, rng: Rng = Math.random): Question {
+  const isMult = topic === 'multiplication'
+  const text = isMult ? `${table} × ${n} = ?` : `${table * n} ÷ ${table} = ?`
+  const answer = isMult ? table * n : n
+  const step = isMult ? table : 1
+  const choices = shuffle([answer, ...wrongAnswers(answer, step, rng)], rng)
+  return { text, answer, factor: n, choices: choices as Question['choices'] }
 }

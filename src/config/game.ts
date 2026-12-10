@@ -23,6 +23,9 @@ export const RESULT_PAUSE_MS = 650
 /** After a wrong answer: long enough to read the correct fact card. */
 export const WRONG_PAUSE_MS = 1600
 export const POINTS_PER_CORRECT = 1
+/** A missed fact is asked again this many questions later (at most RETRY_MAX times per fact per run). */
+export const RETRY_AFTER_QUESTIONS = 3
+export const RETRY_MAX = 2
 
 export const FREE_SKINS: Record<Avatar, Skin> = { bird: 'bird-pink', car: 'car-pink' }
 export const PAID_SKINS: Record<Avatar, Skin> = { bird: 'bird-blue', car: 'car-blue' }

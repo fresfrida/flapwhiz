@@ -5,6 +5,8 @@ export type Topic = 'multiplication' | 'division'
 export interface Question {
   text: string
   answer: number
+  /** The multiplier n of the fact (table × n), so a missed fact can be asked again. */
+  factor: number
   choices: [number, number, number, number]
 }
 
