@@ -1,0 +1,132 @@
+.game {
+  height: 100dvh;
+  max-width: var(--play-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  padding-top: max(var(--space-8), env(safe-area-inset-top));
+  padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+}
+.game__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.game__quit {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-20);
+  cursor: pointer;
+}
+.hearts { display: flex; gap: var(--space-4); }
+.game__score {
+  min-width: 72px;
+  padding: var(--space-4) var(--space-12);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--font-24);
+  font-weight: 600;
+  text-align: center;
+}
+.game__question {
+  padding: var(--space-8) var(--space-16);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-surface);
+  font-size: var(--font-48);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+.game__field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  contain: strict;
+}
+.game__wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128px;
+  will-change: transform;
+  transform: translate3d(0, -200px, 0);
+  z-index: 1;
+}
+.avatar-track {
+  position: absolute;
+  bottom: var(--space-24);
+  left: var(--lane-inset);
+  width: calc((100% - 2 * var(--lane-inset)) / 4);
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  z-index: 2;
+}
+.avatar { display: flex; align-items: center; justify-content: center; }
+.avatar--bird .avatar__sprite { width: 72px; animation: bird-bob 600ms ease-in-out infinite alternate; }
+.avatar--car .avatar__sprite { width: 80px; transform: rotate(-90deg); }
+.avatar--right { animation: avatar-pass var(--motion-slow) ease-out; }
+.avatar--wrong { animation: avatar-shake 300ms linear; }
+.avatar__fx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+@keyframes bird-bob {
+  from { transform: translate3d(0, -3px, 0); }
+  to { transform: translate3d(0, 3px, 0); }
+}
+@keyframes avatar-pass {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -24px, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes avatar-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-8px, 0, 0); }
+  40% { transform: translate3d(8px, 0, 0); }
+  60% { transform: translate3d(-6px, 0, 0); }
+  80% { transform: translate3d(6px, 0, 0); }
+}
+.game__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+.game__steer {
+  height: 64px;
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--font-32);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.game--car .game__steer { background: var(--color-accent); }
+.game__steer:active { transform: translate3d(0, 2px, 0); }
+
+@media (max-height: 700px) {
+  .game__question { font-size: var(--font-32); }
+  .game__steer { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar--bird .avatar__sprite { animation: none; }
+}

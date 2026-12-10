@@ -51,3 +51,24 @@
     --motion-slow: 0ms;
   }
 }
+
+/* Art palette (pixel SVG pieces only) */
+:root {
+  --art-sky-top: #8FD3FF;
+  --art-sky-bottom: #E3F5FF;
+  --art-outline: #1B2A4A;
+  --art-cloud: #FFFFFF;
+  --art-cloud-shade: #D6ECFA;
+  --art-hole: #0E1A3A;
+  --art-hole-rim: #24407A;
+  --art-grass: #7BC96F;
+  --art-grass-dark: #4E9A48;
+  --art-road: #6B7280;
+  --art-road-edge: #4B5260;
+  --art-road-line: #FFFFFF;
+  --art-brick: #C8643C;
+  --art-brick-dark: #8E3F22;
+  --art-tunnel: #0E1A3A;
+  --art-smoke: #9AA3B5;
+  --art-sign: #FFD23F;
+}

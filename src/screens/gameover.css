@@ -1,0 +1,26 @@
+.over {
+  max-width: var(--play-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-32) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-24);
+}
+.over__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-20);
+  background: var(--color-surface);
+  box-shadow: 0 6px 0 var(--art-outline);
+}
+.over__title { margin: 0; font-size: var(--font-48); font-weight: 600; color: var(--color-primary); }
+.over__sprite { height: 96px; width: auto; }
+.over__score { margin: 0; font-size: var(--font-72); font-weight: 600; line-height: 1; }
+.over__text { margin: 0; font-size: var(--font-20); color: var(--color-muted); text-align: center; }
+.over__actions { display: flex; flex-direction: column; gap: var(--space-12); }

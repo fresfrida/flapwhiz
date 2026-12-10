@@ -1,0 +1,28 @@
+import type { RunResult } from '../../shared/types.ts'
+import { SKINS } from '../config/skins.ts'
+import './gameover.css'
+
+interface Props {
+  result: RunResult
+  onPlayAgain: () => void
+  onChangeGame: () => void
+}
+
+export function GameOverScreen({ result, onPlayAgain, onChangeGame }: Props) {
+  const { settings, score } = result
+  const what = settings.topic === 'multiplication' ? `in the ${settings.table} times table` : `dividing by ${settings.table}`
+  return (
+    <main className="over">
+      <div className="over__card">
+        <h1 className="over__title">Game over!</h1>
+        <img className="over__sprite pixel" src={SKINS[settings.skin].pickSprite} alt="" />
+        <p className="over__score" aria-label={`Score ${score}`}>{score}</p>
+        <p className="over__text">right answers {what}</p>
+      </div>
+      <div className="over__actions">
+        <button type="button" className="btn-primary" onClick={onPlayAgain}>Play again</button>
+        <button type="button" className="btn-secondary" onClick={onChangeGame}>Change game</button>
+      </div>
+    </main>
+  )
+}

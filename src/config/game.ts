@@ -24,3 +24,12 @@ export const PAID_SKINS: Record<Avatar, Skin> = { bird: 'bird-blue', car: 'car-b
 export function wallFallMs(correctSoFar: number): number {
   return Math.max(WALL_FALL_MIN_MS, WALL_FALL_MS - WALL_FALL_STEP_MS * correctSoFar)
 }
+
+/** Width of each grass verge beside the road, as a percent of the play field (car mode). */
+export const ROAD_VERGE_PERCENT = 12
+/** Side gap beside the lanes in bird mode, as a percent of the play field. */
+export const SKY_INSET_PERCENT = 4
+/** Height of one repeating road tile, px. */
+export const ROAD_TILE_PX = 240
+/** Road scroll speed, px per ms. */
+export const ROAD_SPEED = 0.18
