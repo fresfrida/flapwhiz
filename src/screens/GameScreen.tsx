@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import type { GameSettings, RunResult } from '../../shared/types.ts'
 import { ROAD_VERGE_PERCENT, SKY_INSET_PERCENT } from '../config/game.ts'
 import { useGameLoop } from '../game/useGameLoop.ts'
@@ -8,6 +8,7 @@ import { SkyBackground } from '../components/art/SkyBackground'
 import { Avatar } from '../components/Avatar'
 import { Hearts } from '../components/Hearts'
 import { MusicToggle } from '../components/MusicToggle'
+import { playUhOh } from '../audio/sfx.ts'
 import './game.css'
 
 interface Props {
@@ -21,6 +22,10 @@ export function GameScreen({ settings, onGameOver, onQuit }: Props) {
   const isBird = settings.avatar === 'bird'
   const inset = isBird ? SKY_INSET_PERCENT : ROAD_VERGE_PERCENT
   const style = { '--lane-inset': `${inset}%` } as CSSProperties
+
+  useEffect(() => {
+    if (g.phase === 'wrong') playUhOh()
+  }, [g.phase])
 
   return (
     <div className={`game game--${settings.avatar}`} style={style}>

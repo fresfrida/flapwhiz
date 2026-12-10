@@ -52,3 +52,7 @@ export const MUSIC_VOICES = {
 /** Master chain. */
 export const MUSIC_MASTER_LOWPASS_HZ = 7000
 export const MUSIC_COMPRESSOR = { threshold: -18, ratio: 4, attack: 0.005, release: 0.12 } as const
+
+/** Sound effects (played through the music master, only when sound is On). */
+export const SFX_UH_OH = { level: 0.25, notes: [{ hz: 659.25, ms: 130 }, { hz: 523.25, ms: 220 }], bendCents: -60 } as const
+export const SFX_LEVEL_UP = { level: 0.2, hz: [1046.5, 1318.5, 1568] as const, noteMs: 60 } as const

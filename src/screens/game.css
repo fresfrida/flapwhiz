@@ -133,3 +133,37 @@
   .avatar--bird .avatar__sprite { animation: none; }
 }
 .game__bar-left { display: flex; gap: var(--space-8); }
+
+/* "Uh oh!" bubble above the avatar on a wrong answer (shown for the 650ms result pause). */
+.uhoh {
+  position: absolute;
+  bottom: calc(100% + var(--space-8));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-4) var(--space-12);
+  border: 3px solid var(--art-outline);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-20);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: uhoh-pop 160ms ease-out;
+}
+.uhoh::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--art-outline);
+}
+@keyframes uhoh-pop {
+  from { transform: translateX(-50%) scale(0.8); }
+  to { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uhoh { animation: none; }
+}

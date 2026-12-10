@@ -3,6 +3,7 @@ import { SKINS } from '../config/skins.ts'
 import type { Phase } from '../game/useGameLoop.ts'
 import { Burst } from './art/Burst'
 import { Puff } from './art/Puff'
+import { UhOhBubble } from './UhOhBubble'
 
 interface Props {
   skin: Skin
@@ -20,6 +21,7 @@ export function Avatar({ skin, phase, ref }: Props) {
       </div>
       {phase === 'right' && <div className="avatar__fx"><Burst /></div>}
       {phase === 'wrong' && <div className="avatar__fx"><Puff /></div>}
+      {phase === 'wrong' && <UhOhBubble />}
     </div>
   )
 }
