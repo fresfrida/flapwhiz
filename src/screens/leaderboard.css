@@ -19,12 +19,14 @@
   margin: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) var(--space-12);
   font-size: var(--font-32);
   font-weight: 600;
   color: var(--color-board-gold);
 }
-.lb__logo { height: 48px; width: auto; }
+.lb__logo { height: 40px; width: auto; }
 .lb__reconnecting {
   padding: var(--space-4) var(--space-12);
   border-radius: var(--radius-pill);
