@@ -35,8 +35,9 @@
   animation: puff-rise 600ms ease-out forwards;
 }
 @keyframes puff-rise {
-  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0.95; }
-  100% { transform: translate3d(0, -24px, 0) scale(1.2); opacity: 0; }
+  /* Offset up and right of the avatar (translate 24px,-28px; scale 0.8) so the avatar stays visible. */
+  0% { transform: translate3d(24px, -28px, 0) scale(0.5); opacity: 0.95; }
+  100% { transform: translate3d(24px, -52px, 0) scale(0.96); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
