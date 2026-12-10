@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { ScoreRow } from '../../shared/types.ts'
-import { LEADERBOARD_REFRESH_MS, LEADERBOARD_SIZE } from '../config/game.ts'
-import { fetchTopScores } from './scores.ts'
+import { LEADERBOARD_FETCH_LIMIT, LEADERBOARD_REFRESH_MS, LEADERBOARD_SIZE } from '../config/game.ts'
+import { bestPerPlayer } from './board.ts'
+import { fetchTodayScores } from './scores.ts'
 import type { DataError } from './result.ts'
 
 export interface LeaderboardState {
@@ -16,7 +17,7 @@ function sameRows(a: ScoreRow[] | null, b: ScoreRow[]): boolean {
   return a.every((r, i) => r.id === b[i].id && r.score === b[i].score && r.nickname === b[i].nickname)
 }
 
-/** Polls the top scores every LEADERBOARD_REFRESH_MS; state changes only when the data changes. */
+/** Polls today's board (best score per player) every LEADERBOARD_REFRESH_MS; state changes only when the data changes. */
 export function useLeaderboard(): LeaderboardState {
   const [state, setState] = useState<LeaderboardState>({ rows: null, error: null })
 
@@ -24,8 +25,9 @@ export function useLeaderboard(): LeaderboardState {
     let cancelled = false
     let timer = 0
     const poll = async () => {
-      const res = await fetchTopScores(LEADERBOARD_SIZE)
+      const fetched = await fetchTodayScores(LEADERBOARD_FETCH_LIMIT)
       if (cancelled) return
+      const res = fetched.ok ? { ok: true as const, value: bestPerPlayer(fetched.value, LEADERBOARD_SIZE) } : fetched
       setState((prev) => {
         if (res.ok) {
           if (sameRows(prev.rows, res.value) && prev.error === null) return prev

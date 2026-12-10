@@ -15,13 +15,18 @@ export async function saveScore(insert: ScoreInsert): Promise<DataResult<ScoreRo
   return { ok: true, value: data }
 }
 
-/** Top scores: highest first, earliest first on ties. */
-export async function fetchTopScores(limit: number): Promise<DataResult<ScoreRow[]>> {
+/** Local midnight of the device showing the board, as an ISO timestamp. */
+export function localMidnightIso(now = new Date()): string {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
+}
+
+/** Every score saved since local midnight (up to `limit`), newest rows included. */
+export async function fetchTodayScores(limit: number): Promise<DataResult<ScoreRow[]>> {
   if (!supabase) return fail('not-configured', supabaseUnavailableReason ?? 'Scores are offline.')
   const { data, error } = await supabase
     .from('scores')
     .select(SCORE_COLUMNS)
-    .order('score', { ascending: false })
+    .gte('created_at', localMidnightIso())
     .order('created_at', { ascending: true })
     .limit(limit)
     .returns<ScoreRow[]>()

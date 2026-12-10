@@ -36,5 +36,7 @@ export const ROAD_TILE_PX = 240
 export const ROAD_SPEED = 0.18
 
 export const LEADERBOARD_SIZE = 10
+/** Most of today's score rows read for the daily board (old scores are hidden, never deleted). */
+export const LEADERBOARD_FETCH_LIMIT = 1000
 export const LEADERBOARD_REFRESH_MS = 3000
 export const NICKNAME_MAX = 20
