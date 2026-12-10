@@ -21,7 +21,7 @@ export function GameOverScreen({ result, nickname, onPlayAgain, onChangeGame }: 
         <h1 className="over__title">Game over!</h1>
         <img className="over__sprite pixel" src={SKINS[settings.skin].pickSprite} alt="" />
         <p className="over__score" aria-label={`Score ${score}`}>{score}</p>
-        <p className="over__text">right answers {what}</p>
+        <p className="over__text">{score === 1 ? 'right answer' : 'right answers'} {what}</p>
         <SaveStatusLine status={status} onRetry={() => void retry()} />
       </div>
       <div className="over__actions">
